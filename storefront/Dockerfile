@@ -21,6 +21,17 @@ RUN sed -i 's/dangerouslyAllowLocalIP: true/dangerouslyAllowLocalIP: false/' nex
  && grep -q 'dangerouslyAllowLocalIP: false' next.config.ts \
  && grep -rlE 'cacheLife\("(hours|tenMinutes)"\)' src | xargs sed -i -E 's/cacheLife\("(hours|tenMinutes)"\)/cacheLife("minutes")/' \
  && ! grep -rnE 'cacheLife\("(hours|days|tenMinutes|max)"\)' src --include=*.ts --include=*.tsx
+# Vercel's analytics scripts only exist on Vercel: every page would request two that 404.
+RUN f=src/components/layout/DocumentShell.tsx \
+ && sed -i -E '/@vercel\/(analytics|speed-insights)\/next/d; /<(Analytics|SpeedInsights) \/>/d' "$f" \
+ && ! grep -nE 'vercel|Analytics|SpeedInsights' "$f"
+# The payment keys are placeholders at build time and often empty at boot. Left as plain constants
+# the bundler drops the "not configured" branch, and Stripe throws on the empty key. A regex
+# replace isn't folded, so the check happens in the browser.
+RUN sed -i -E 's/= process\.env\.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;/= (process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "").replace(\/[^\\w-]\/g, "");/' src/lib/utils/stripe.ts \
+ && grep -qF '.replace(/[^\w-]/g, "");' src/lib/utils/stripe.ts \
+ && sed -i -E 's/= process\.env\.NEXT_PUBLIC_PAYPAL_CLIENT_ID \?\? "";/= (process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ?? "").replace(\/[^\\w-]\/g, "");/' src/lib/utils/payment-gateway.ts \
+ && grep -qF '.replace(/[^\w-]/g, "");' src/lib/utils/payment-gateway.ts
 RUN pnpm install --frozen-lockfile
 ARG BUILD_API_URL=http://localhost:3000
 ARG BUILD_PUBLISHABLE_KEY=pk_onlyforthisbuildonlyforthisbuild
