@@ -1,0 +1,245 @@
+{
+  "services": {
+    "473d810f-c7c3-4a01-9a77-f99c8c591676": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/spree/main/icon.png",
+      "name": "Spree",
+      "build": {},
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/up",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "ghcr.io/two-workspaces/spree:PENDING"
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>": {}
+        }
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "3000",
+          "description": "Port Spree listens on. Leave it at 3000.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "900",
+          "description": "The first boot creates the database and the demo shop before /up answers.",
+          "isOptional": false
+        },
+        "SPREE_HOST": {
+          "defaultValue": "${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public host of this service, without https://. Set it to your custom domain when you add one.",
+          "isOptional": false
+        },
+        "STOREFRONT_URL": {
+          "defaultValue": "https://${{Storefront.RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public address of the shop, allowed to call the API. Used on the first boot.",
+          "isOptional": false
+        },
+        "ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Email of the first administrator, created on the first boot. Change it to yours before deploying.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(20, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated admin password; copy it from here to sign in at /dashboard. Only used on the first boot.",
+          "isOptional": false
+        },
+        "STORE_COUNTRY": {
+          "defaultValue": "US",
+          "description": "Country the shop sells from (ISO code), used on the first boot for its warehouse and delivery zones",
+          "isOptional": false
+        },
+        "SPREE_PUBLISHABLE_KEY": {
+          "defaultValue": "pk_${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated public API key, shared with the Storefront",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgresql://${{Postgres.POSTGRES_USER}}:${{Postgres.POSTGRES_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/${{Postgres.POSTGRES_DB}}",
+          "description": "Postgres on the private network",
+          "isOptional": false
+        },
+        "SECRET_KEY_BASE": {
+          "defaultValue": "${{secret(128, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs sessions. Generated; never share it.",
+          "isOptional": false
+        },
+        "JWT_SECRET_KEY": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs API logins. Generated; never share it.",
+          "isOptional": false
+        },
+        "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Encrypts secrets in the database. Never change it once the shop is set up.",
+          "isOptional": false
+        },
+        "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Encrypts searchable secrets. Never change it once the shop is set up.",
+          "isOptional": false
+        },
+        "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Salt for those keys. Never change it once the shop is set up.",
+          "isOptional": false
+        },
+        "SPREE_SEED_DEMO": {
+          "defaultValue": "true",
+          "description": "Add Spree's sample products on the first boot. Set false before deploying for an empty shop.",
+          "isOptional": false
+        },
+        "SPREE_TELEMETRY_DISABLED": {
+          "defaultValue": "1",
+          "description": "Spree's usage reports are off. Empty it to send them.",
+          "isOptional": true
+        },
+        "SMTP_HOST": {
+          "defaultValue": "",
+          "description": "SMTP server for the emails Spree sends. Empty: none are sent.",
+          "isOptional": true
+        },
+        "SMTP_PORT": {
+          "defaultValue": "587",
+          "description": "SMTP port",
+          "isOptional": true
+        },
+        "SMTP_USERNAME": {
+          "defaultValue": "",
+          "description": "SMTP user name",
+          "isOptional": true
+        },
+        "SMTP_PASSWORD": {
+          "defaultValue": "",
+          "description": "SMTP password",
+          "isOptional": true
+        },
+        "SMTP_FROM_ADDRESS": {
+          "defaultValue": "",
+          "description": "Sender address of those emails",
+          "isOptional": true
+        }
+      },
+      "volumeMounts": {
+        "37d05058-1666-4276-957b-d17ee46452f0": {
+          "mountPath": "/rails/storage"
+        }
+      }
+    },
+    "618b2bc0-d518-442e-ab74-5e018d86a882": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/spree/main/icon.png",
+      "name": "Storefront",
+      "build": {},
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/robots.txt",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "ghcr.io/two-workspaces/spree-storefront:PENDING"
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>": {}
+        }
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "3001",
+          "description": "Port the storefront listens on. Leave it at 3001.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "900",
+          "description": "On the first boot the storefront waits for the Spree service.",
+          "isOptional": false
+        },
+        "SPREE_API_URL": {
+          "defaultValue": "http://${{Spree.RAILWAY_PRIVATE_DOMAIN}}:3000",
+          "description": "Spree on the private network",
+          "isOptional": false
+        },
+        "SPREE_PUBLISHABLE_KEY": {
+          "defaultValue": "${{Spree.SPREE_PUBLISHABLE_KEY}}",
+          "description": "Same key as the Spree service",
+          "isOptional": false
+        },
+        "SPREE_HOST": {
+          "defaultValue": "${{Spree.SPREE_HOST}}",
+          "description": "Public host of the Spree service; product images load from it",
+          "isOptional": false
+        },
+        "NEXT_PUBLIC_SITE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public address of this shop. Set it to your custom domain when you add one.",
+          "isOptional": false
+        },
+        "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": {
+          "defaultValue": "",
+          "description": "Stripe publishable key, once you add Stripe in the dashboard",
+          "isOptional": true
+        },
+        "NEXT_PUBLIC_PAYPAL_CLIENT_ID": {
+          "defaultValue": "",
+          "description": "PayPal client ID, once you add PayPal in the dashboard",
+          "isOptional": true
+        }
+      }
+    },
+    "c7802a57-5c48-4c75-966f-9c65daeeae2b": {
+      "icon": "https://devicons.railway.app/i/postgresql.svg",
+      "name": "Postgres",
+      "build": {},
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "postgres:17.12-alpine"
+      },
+      "networking": {
+        "serviceDomains": {}
+      },
+      "variables": {
+        "POSTGRES_DB": {
+          "defaultValue": "spree",
+          "description": "Database name",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "spree",
+          "description": "Database user",
+          "isOptional": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database password",
+          "isOptional": false
+        },
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Data subdirectory, which keeps Postgres happy on Railway volumes",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for Postgres to shut down cleanly on redeploy",
+          "isOptional": false
+        }
+      },
+      "volumeMounts": {
+        "d85210c2-7ed8-4ef6-98a5-9843ea7219ec": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    }
+  }
+}
