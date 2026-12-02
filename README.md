@@ -18,7 +18,7 @@ Deploy, then give the first boot a minute or two: the Spree service creates the 
 
 **The demo data:** 38 products with images, sample customers and two orders. Spree's sample wholesale customer normally has the password `spree123`; here it gets a random one nobody knows. Set `SPREE_SEED_DEMO=false` on the Spree service before the first deploy to start empty.
 
-**Payments:** the demo shop has Spree's test card gateway, which charges nobody. Before you sell anything, disable it in the dashboard and add a real provider. Stripe is bundled: add it in the dashboard, and set `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` on the Storefront service.
+**Payments:** the demo shop offers "Check", an offline method that charges nobody, so you can place test orders. Before you sell anything, hide it in the dashboard and add a real provider. Stripe is bundled: add it in the dashboard, and set `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` on the Storefront service. With `SPREE_SEED_DEMO=false` the shop starts without a payment method.
 
 **Email:** set `SMTP_HOST` and the other SMTP variables on the Spree service for the emails Spree sends itself. Order emails in the storefront's design are sent by the storefront through Resend, from a webhook you create in the dashboard: see the [storefront's README](https://github.com/spree/storefront).
 

@@ -28,6 +28,9 @@ if state == "started"
   if ENV.fetch("SPREE_SEED_DEMO", "true") == "true"
     ENV["SPREE_DEMO_PASSWORD"] = SecureRandom.alphanumeric(20) if ENV["SPREE_DEMO_PASSWORD"].blank?
     Spree::SampleData::Loader.call
+    # The sample methods are hidden from the shop, so no demo order could be placed. "Check" is an
+    # offline method that charges nobody; show it until a real provider is added.
+    store.payment_methods.where(type: "Spree::PaymentMethod::Check").update_all(storefront_visible: true)
   end
   db.execute("update railway_setup set state = 'done'")
   puts "== setup done: #{Spree::Product.count} products"
