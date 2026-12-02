@@ -11,7 +11,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/two-workspaces/spree:4f1b271"
+        "image": "ghcr.io/two-workspaces/spree:e3576c0"
       },
       "networking": {
         "serviceDomains": {
@@ -142,7 +142,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/two-workspaces/spree-storefront:4f1b271"
+        "image": "ghcr.io/two-workspaces/spree-storefront:e3576c0"
       },
       "networking": {
         "serviceDomains": {

@@ -14,7 +14,7 @@ Deploy, then give the first boot a minute or two: the Spree service creates the 
 - **Storefront:** the Storefront service's domain, with search, customer accounts, cart and one-page checkout.
 - **APIs:** the Store API and Admin API under `/api/v3` on the Spree service.
 
-**Memory:** the Spree service needs 1 GB (Railway's Free plan stops at 0.5 GB; there it shows a page saying so instead of crashing). In testing at 1 GB it used about 500 MB and peaked at 661 MB during the first boot. The storefront used about 115 MB and Postgres about 105 MB.
+**Memory:** the Spree service needs 1 GB (Railway's Free plan stops at 0.5 GB; there it shows a page saying so instead of crashing). In testing at 1 GB it used about 500 to 600 MB, with a peak of about 710 MB while resizing images. The storefront used about 115 MB and Postgres about 105 MB.
 
 **The demo data:** 38 products with images, sample customers and two orders. Spree's sample wholesale customer normally has the password `spree123`; here it gets a random one nobody knows. Set `SPREE_SEED_DEMO=false` on the Spree service before the first deploy to start empty.
 
