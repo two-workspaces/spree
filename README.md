@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/spree-ecommerce?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=spree)
 
-Spree is an open-source ecommerce platform on Ruby on Rails: products and variants, stock, promotions, markets and currencies, shipping, customers, orders and wholesale, managed in its dashboard and sold through REST APIs. This template runs Spree 6.0.7 on Railway as a working shop: the server with the dashboard and background jobs, Spree's official Next.js storefront and Postgres, with sample products on the first boot.
+[Spree](https://github.com/spree/spree) is an open-source ecommerce platform on Ruby on Rails: products and variants, stock, promotions, markets and currencies, shipping, customers, orders and wholesale, managed in its dashboard and sold through REST APIs. This template runs Spree 6.0.7 on Railway as a working shop: the server with the dashboard and background jobs, Spree's official Next.js storefront and Postgres, with sample products on the first boot.
 
 This is a community template, not made or supported by the Spree authors.
 
